@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BUMI — Building Maintenance Monitoring Integration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!--  LOGIN PAGE                                     -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="page-login" class="page active">
+    <div class="login-bg">
+      <div class="login-orb orb-1"></div>
+      <div class="login-orb orb-2"></div>
+      <div class="login-orb orb-3"></div>
+      <div class="login-grid-pattern"></div>
+    </div>
+    <div class="login-wrapper">
+      <!-- Theme toggle kecil pojok kanan atas -->
+      <button class="theme-toggle-login" id="theme-toggle-login" title="Ganti tema">
+        <svg id="icon-sun-login" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg id="icon-moon-login" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+      </button>
+
+      <div class="login-card">
+        <!-- Logo BUMI -->
+        <div class="login-logo">
+          <div class="logo-mark">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Earth circle -->
+              <circle cx="20" cy="22" r="13" fill="url(#earthFill)" opacity="0.12"/>
+              <circle cx="20" cy="22" r="13" stroke="url(#earthStroke)" stroke-width="1.8" fill="none"/>
+              <!-- Latitude lines subtle -->
+              <ellipse cx="20" cy="22" rx="6.5" ry="13" stroke="url(#earthStroke)" stroke-width="1.1" fill="none" opacity="0.4"/>
+              <line x1="7" y1="22" x2="33" y2="22" stroke="url(#earthStroke)" stroke-width="1.1" opacity="0.4"/>
+              <!-- Building modern flat -->
+              <rect x="28" y="26" width="16" height="16" rx="2.5" fill="url(#buildingFill)"/>
+              <rect x="31" y="20" width="4" height="8" rx="1.5" fill="url(#buildingFill)"/>
+              <rect x="37" y="22" width="4" height="6" rx="1.5" fill="url(#buildingFill)"/>
+              <!-- Windows -->
+              <rect x="30" y="29" width="3" height="3" rx="0.8" fill="white" opacity="0.7"/>
+              <rect x="35" y="29" width="3" height="3" rx="0.8" fill="white" opacity="0.7"/>
+              <rect x="40" y="29" width="2.5" height="3" rx="0.8" fill="white" opacity="0.7"/>
+              <!-- Door -->
+              <rect x="34" y="34" width="4" height="8" rx="1" fill="white" opacity="0.55"/>
+              <defs>
+                <linearGradient id="earthFill" x1="7" y1="9" x2="33" y2="35">
+                  <stop offset="0%" stop-color="#60A5FA"/>
+                  <stop offset="100%" stop-color="#3B82F6"/>
+                </linearGradient>
+                <linearGradient id="earthStroke" x1="7" y1="9" x2="33" y2="35">
+                  <stop offset="0%" stop-color="#93C5FD"/>
+                  <stop offset="100%" stop-color="#2563EB"/>
+                </linearGradient>
+                <linearGradient id="buildingFill" x1="28" y1="20" x2="44" y2="42">
+                  <stop offset="0%" stop-color="#3B82F6"/>
+                  <stop offset="100%" stop-color="#1D4ED8"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div class="logo-text-group">
+            <span class="logo-wordmark">BUMI</span>
+            <span class="logo-tagline">Building Maintenance Monitoring Integration</span>
+          </div>
+        </div>
+
+        <div class="login-divider"></div>
+
+        <div class="login-heading">
+          <h2>Selamat Datang</h2>
+          <p>Masuk untuk mengakses sistem monitoring</p>
+        </div>
+
+        <form id="login-form" autocomplete="off">
+          <div class="form-group">
+            <label class="form-label" for="nik">NIK Karyawan</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="13" rx="2.5"/><path d="M8 8V6a4 4 0 018 0v2"/><circle cx="12" cy="14" r="1.5"/></svg>
+              </span>
+              <input type="text" id="nik" class="form-input" placeholder="Masukkan NIK Anda" maxlength="10" />
+            </div>
+            <span class="field-error" id="nik-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <div class="input-wrapper">
+              <span class="input-icon">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2.5"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              </span>
+              <input type="password" id="password" class="form-input" placeholder="Masukkan password" />
+              <button type="button" class="toggle-pass" id="toggle-pass" tabindex="-1">
+                <svg id="eye-open" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg id="eye-closed" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </div>
+            <span class="field-error" id="pass-error"></span>
+          </div>
+
+          <span class="field-error" id="login-error" style="display:block;text-align:center;margin-bottom:10px;"></span>
+
+          <button type="submit" class="btn-primary btn-full" id="login-btn">
+            <span class="btn-text">Masuk</span>
+            <span class="btn-loader" style="display:none">
+              <span class="spinner"></span>
+            </span>
+          </button>
+        </form>
+
+        <p class="login-footer">BUMI v1.0 &copy; 2025 — PT. Industri Nusantara</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!--  DASHBOARD / APP SHELL                          -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div id="page-app" class="page">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <div class="logo-mark logo-mark-sm">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="22" r="13" stroke="url(#sEarth)" stroke-width="1.8" fill="none"/>
+              <ellipse cx="20" cy="22" rx="6.5" ry="13" stroke="url(#sEarth)" stroke-width="1.1" fill="none" opacity="0.4"/>
+              <line x1="7" y1="22" x2="33" y2="22" stroke="url(#sEarth)" stroke-width="1.1" opacity="0.4"/>
+              <rect x="28" y="26" width="16" height="16" rx="2.5" fill="url(#sBuild)"/>
+              <rect x="31" y="20" width="4" height="8" rx="1.5" fill="url(#sBuild)"/>
+              <rect x="37" y="22" width="4" height="6" rx="1.5" fill="url(#sBuild)"/>
+              <rect x="30" y="29" width="3" height="3" rx="0.8" fill="white" opacity="0.7"/>
+              <rect x="35" y="29" width="3" height="3" rx="0.8" fill="white" opacity="0.7"/>
+              <rect x="34" y="34" width="4" height="8" rx="1" fill="white" opacity="0.55"/>
+              <defs>
+                <linearGradient id="sEarth" x1="7" y1="9" x2="33" y2="35"><stop offset="0%" stop-color="#93C5FD"/><stop offset="100%" stop-color="#2563EB"/></linearGradient>
+                <linearGradient id="sBuild" x1="28" y1="20" x2="44" y2="42"><stop offset="0%" stop-color="#3B82F6"/><stop offset="100%" stop-color="#1D4ED8"/></linearGradient>
+              </defs>
+            </svg>
+          </div>
+          <div>
+            <span class="sidebar-brand">BUMI</span>
+            <span class="sidebar-brand-sub">Maintenance Integrated</span>
+          </div>
+        </div>
+        <button class="sidebar-close" id="sidebar-close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-user">
+        <div class="user-avatar" id="sidebar-avatar">S</div>
+        <div class="user-info">
+          <span class="user-name" id="sidebar-name">Saepul</span>
+          <span class="user-role" id="sidebar-role">Teknisi IPAL</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <span class="nav-section-label">Menu Utama</span>
+        <a href="#" class="nav-item" id="nav-dashboard" data-target="dashboard">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-ipal" data-target="ipal">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          <span>Monitoring IPAL</span>
+        </a>
+        <a href="#" class="nav-item" id="nav-ac" data-target="ac">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="10" rx="3"/><path d="M6 21V7M18 21V7M12 21V7"/></svg>
+          <span>Maintenance AC</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="logout-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Main content -->
+    <main class="main-content" id="main-content">
+
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menu-toggle">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="topbar-title" id="topbar-title">Dashboard</h1>
+            <p class="topbar-sub" id="topbar-sub">Selamat datang kembali</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-datetime">
+            <span class="topbar-date" id="topbar-date"></span>
+            <span class="topbar-time" id="topbar-time">--:--:--</span>
+          </div>
+          <button class="theme-toggle" id="theme-toggle" title="Ganti tema">
+            <svg id="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          </button>
+          <div class="topbar-user">
+            <div class="user-avatar user-avatar-sm" id="topbar-avatar">S</div>
+            <span class="topbar-username" id="topbar-name">Saepul</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Content Body -->
+      <div class="content-body">
+
+        <!-- ══════════════ DASHBOARD SECTION ══════════════ -->
+        <section id="section-dashboard" class="form-section active-section">
+
+          <!-- Welcome Hero -->
+          <div class="welcome-hero">
+            <div class="welcome-hero-content">
+              <p class="welcome-greeting" id="welcome-greeting">Selamat pagi,</p>
+              <h2 class="welcome-name" id="welcome-name">Saepul 👋</h2>
+              <p class="welcome-desc" id="welcome-desc">Anda login sebagai <strong>Teknisi IPAL</strong>. Pantau kondisi sistem hari ini.</p>
+            </div>
+            <div class="welcome-hero-deco">
+              <div class="deco-circle deco-c1"></div>
+              <div class="deco-circle deco-c2"></div>
+              <div class="deco-badge" id="welcome-badge">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats Row -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon stat-blue">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Total Monitoring</span>
+                <span class="stat-value" id="stat-total">0</span>
+                <span class="stat-sub">Sesi ini</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-green">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Status Normal</span>
+                <span class="stat-value" id="stat-normal">0</span>
+                <span class="stat-sub">Semua entri</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-orange">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Perlu Perhatian</span>
+                <span class="stat-value" id="stat-attention">0</span>
+                <span class="stat-sub">Follow-up</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon stat-sky">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Entry Hari Ini</span>
+                <span class="stat-value" id="stat-today">0</span>
+                <span class="stat-sub">Tanggal hari ini</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Body: 2 col -->
+          <div class="dashboard-grid">
+
+            <!-- Left col -->
+            <div class="dashboard-col-main">
+
+              <!-- Quick Actions -->
+              <div class="dash-card">
+                <div class="dash-card-header">
+                  <h3>Aksi Cepat</h3>
+                </div>
+                <div class="quick-actions">
+                  <button class="quick-action-btn" id="qa-ipal">
+                    <div class="qa-icon qa-blue">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                    </div>
+                    <div class="qa-text">
+                      <span class="qa-title">Input Data Baru</span>
+                      <span class="qa-desc">Monitoring IPAL</span>
+                    </div>
+                    <svg class="qa-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                  <button class="quick-action-btn" id="qa-ac">
+                    <div class="qa-icon qa-sky">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+                    </div>
+                    <div class="qa-text">
+                      <span class="qa-title">Input Maintenance AC</span>
+                      <span class="qa-desc">Laporan perbaikan</span>
+                    </div>
+                    <svg class="qa-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                  <button class="quick-action-btn" id="qa-history">
+                    <div class="qa-icon qa-teal">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <div class="qa-text">
+                      <span class="qa-title">Lihat Riwayat</span>
+                      <span class="qa-desc">Data yang sudah tersimpan</span>
+                    </div>
+                    <svg class="qa-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Monitoring Chart Placeholder -->
+              <div class="dash-card">
+                <div class="dash-card-header">
+                  <h3>Tren Monitoring</h3>
+                  <span class="dash-badge">7 hari terakhir</span>
+                </div>
+                <div class="chart-placeholder">
+                  <svg viewBox="0 0 320 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="chart-svg">
+                    <!-- Grid lines -->
+                    <line x1="0" y1="25" x2="320" y2="25" stroke="var(--border)" stroke-width="1" stroke-dasharray="4,4"/>
+                    <line x1="0" y1="50" x2="320" y2="50" stroke="var(--border)" stroke-width="1" stroke-dasharray="4,4"/>
+                    <line x1="0" y1="75" x2="320" y2="75" stroke="var(--border)" stroke-width="1" stroke-dasharray="4,4"/>
+                    <!-- Area fill -->
+                    <path d="M0 80 C40 70, 60 40, 80 50 C100 60, 120 30, 160 35 C200 40, 220 20, 260 25 C290 28, 310 18, 320 20 L320 100 L0 100 Z" fill="url(#chartGrad)" opacity="0.3"/>
+                    <!-- Line -->
+                    <path d="M0 80 C40 70, 60 40, 80 50 C100 60, 120 30, 160 35 C200 40, 220 20, 260 25 C290 28, 310 18, 320 20" stroke="url(#chartLine)" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                    <!-- Dots -->
+                    <circle cx="80" cy="50" r="4" fill="var(--accent)" stroke="white" stroke-width="2"/>
+                    <circle cx="160" cy="35" r="4" fill="var(--accent)" stroke="white" stroke-width="2"/>
+                    <circle cx="260" cy="25" r="4" fill="var(--accent)" stroke="white" stroke-width="2"/>
+                    <defs>
+                      <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+                        <stop offset="0%" stop-color="#3B82F6"/>
+                        <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+                      </linearGradient>
+                      <linearGradient id="chartLine" x1="0" y1="0" x2="320" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#60A5FA"/>
+                        <stop offset="100%" stop-color="#3B82F6"/>
+                      </linearGradient>
+                    </defs>
+                  </svg>
+                  <div class="chart-labels">
+                    <span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span><span>Min</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right col -->
+            <div class="dashboard-col-side">
+
+              <!-- Status System -->
+              <div class="dash-card">
+                <div class="dash-card-header">
+                  <h3>Status Sistem</h3>
+                </div>
+                <div class="status-list">
+                  <div class="status-item">
+                    <div class="status-dot status-online"></div>
+                    <div class="status-info">
+                      <span class="status-name">IPAL System</span>
+                      <span class="status-desc">Beroperasi normal</span>
+                    </div>
+                    <span class="status-badge badge-online">Online</span>
+                  </div>
+                  <div class="status-item">
+                    <div class="status-dot status-online"></div>
+                    <div class="status-info">
+                      <span class="status-name">AC Unit</span>
+                      <span class="status-desc">Semua unit aktif</span>
+                    </div>
+                    <span class="status-badge badge-online">Online</span>
+                  </div>
+                  <div class="status-item">
+                    <div class="status-dot status-warning"></div>
+                    <div class="status-info">
+                      <span class="status-name">Data Sync</span>
+                      <span class="status-desc">Menunggu koneksi</span>
+                    </div>
+                    <span class="status-badge badge-warning">Standby</span>
+                  </div>
+                  <div class="status-item">
+                    <div class="status-dot status-online"></div>
+                    <div class="status-info">
+                      <span class="status-name">Database</span>
+                      <span class="status-desc">Google Sheets terhubung</span>
+                    </div>
+                    <span class="status-badge badge-online">Online</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recent Activity -->
+              <div class="dash-card">
+                <div class="dash-card-header">
+                  <h3>Aktivitas Terbaru</h3>
+                </div>
+                <div class="activity-list" id="activity-list">
+                  <div class="activity-empty">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+                    <p>Belum ada aktivitas</p>
+                    <span>Data akan muncul setelah input pertama</span>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ══════════════ IPAL FORM ══════════════ -->
+        <section id="section-ipal" class="form-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Monitoring IPAL</h2>
+              <p class="section-sub">Form Input Data Real-Time</p>
+            </div>
+          </div>
+
+          <form id="form-ipal" novalidate>
+
+            <!-- Info Monitoring -->
+            <div class="form-card glass-card">
+              <div class="card-header">
+                <div class="card-icon card-icon-blue">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <div>
+                  <h3 class="card-title">Informasi Monitoring</h3>
+                  <p class="card-subtitle">Tanggal, waktu, dan timestamp otomatis</p>
+                </div>
+              </div>
+              <div class="form-grid form-grid-3">
+                <div class="form-group">
+                  <label class="form-label required">Tanggal Monitoring</label>
+                  <input type="date" id="ipal-tanggal" class="form-input" required />
+                  <span class="field-error" id="err-ipal-tanggal"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label required">Waktu Monitoring</label>
+                  <input type="time" id="ipal-waktu" class="form-input" step="1" required />
+                  <span class="field-error" id="err-ipal-waktu"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Timestamp Sistem</label>
+                  <input type="text" id="ipal-timestamp" class="form-input input-readonly" readonly />
+                </div>
+              </div>
+            </div>
+
+            <!-- A. Data Inlet -->
+            <div class="form-card glass-card">
+              <div class="card-header">
+                <div class="card-icon card-icon-sky">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M5 12l4-4M5 12l4 4"/></svg>
+                </div>
+                <div>
+                  <h3 class="card-title">A. Data Inlet</h3>
+                  <p class="card-subtitle">Nilai dan debit aliran inlet</p>
+                </div>
+              </div>
+              <div class="form-grid form-grid-2">
+                <div class="form-group">
+                  <label class="form-label required">Nilai Flowmeter Inlet</label>
+                  <input type="number" id="ipal-inlet-flow" class="form-input" placeholder="0.00" step="0.01" required />
+                  <span class="field-error" id="err-ipal-inlet-flow"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label required">Debit Aliran Inlet (m³)</label>
+                  <div class="input-wrapper">
+                    <input type="number" id="ipal-inlet-debit" class="form-input" placeholder="0.00" step="0.01" required />
+                    <span class="input-suffix">m³</span>
+                  </div>
+                  <span class="field-error" id="err-ipal-inlet-debit"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- B. Data Outlet -->
+            <div class="form-card glass-card">
+              <div class="card-header">
+                <div class="card-icon card-icon-teal">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M19 12l-4 4M19 12l-4-4"/></svg>
+                </div>
+                <div>
+                  <h3 class="card-title">B. Data Outlet</h3>
+                  <p class="card-subtitle">Nilai dan debit aliran outlet</p>
+                </div>
+              </div>
+              <div class="form-grid form-grid-2">
+                <div class="form-group">
+                  <label class="form-label required">Nilai Flowmeter Outlet</label>
+                  <input type="number" id="ipal-outlet-flow" class="form-input" placeholder="0.00" step="0.01" required />
+                  <span class="field-error" id="err-ipal-outlet-flow"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label required">Debit Aliran Outlet (m³)</label>
+                  <div class="input-wrapper">
+                    <input type="number" id="ipal-outlet-debit" class="form-input" placeholder="0.00" step="0.01" required />
+                    <span class="input-suffix">m³</span>
+                  </div>
+                  <span class="field-error" id="err-ipal-outlet-debit"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- C. Data RAS -->
+            <div class="form-card glass-card">
+              <div class="card-header">
+                <div class="card-icon card-icon-indigo">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                </div>
+                <div>
+                  <h3 class="card-title">C. Data RAS</h3>
+                  <p class="card-subtitle">Return Activated Sludge</p>
+                </div>
+              </div>
+              <div class="form-grid form-grid-2">
+                <div class="form-group">
+                  <label class="form-label required">Nilai Flowmeter RAS</label>
+                  <input type="number" id="ipal-ras-flow" class="form-input" placeholder="0.00" step="0.01" required />
+                  <span class="field-error" id="err-ipal-ras-flow"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label required">Debit Aliran RAS (m³)</label>
+                  <div class="input-wrapper">
+                    <input type="number" id="ipal-ras-debit" class="form-input" placeholder="0.00" step="0.01" required />
+                    <span class="input-suffix">m³</span>
+                  </div>
+                  <span class="field-error" id="err-ipal-ras-debit"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- D. Data Recycle -->
+            <div class="form-card glass-card">
+              <div class="card-header">
+                <div class="card-icon card-icon-blue">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4v6h6"/><path d="M3.51 9a9 9 0 105.06-3.55"/></svg>
+                </div>
+                <div>
+                  <h3 class="card-title">D. Data Recycle</h3>
+                  <p class="card-subtitle">Aliran recycle</p>
+                </div>
+              </div>
+              <div class="form-grid form-grid-2">
+                <div class="form-group">
+                  <label class="form-label required">Nilai Flowmeter Recycle</label>
+                  <input type="number" id="ipal-rec-flow" class="form-input" placeholder="0.00" step="0.01" required />
+                  <span class="field-error" id="err-ipal-rec-flow"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label required">Debit Aliran Recycle (m³)</label>
+                  <div class="input-wrapper">
+                    <input type="number" id="ipal-rec-debit" class="form-input" placeholder="0.00" step="0.01" required />
+                    <span class="input-suffix">m³</span>
+                  </div>
+                  <span class="field-error" id="err-ipal-rec-debit"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- E. Parameter Air Limbah -->
+            <div class="form-card glass-card">
+              <div class="card-header">
+                <div class="card-icon card-icon-sky">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </div>
+                <div>
+                  <h3 class="card-title">E. Parameter Air Limbah</h3>
+                  <p class="card-subtitle">pH, suhu, dan SVI30 setiap zona</p>
+                </div>
+              </div>
+
+              <div class="param-section">
+                <div class="param-label">Ekualisasi 2</div>
+                <div class="form-grid form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label required">Nilai pH Ekualisasi 2</label>
+                    <input type="number" id="ipal-eq2-ph" class="form-input" placeholder="7.0" step="0.1" min="0" max="14" required />
+                    <span class="field-error" id="err-ipal-eq2-ph"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label required">Suhu Ekualisasi 2 (°C)</label>
+                    <div class="input-wrapper">
+                      <input type="number" id="ipal-eq2-suhu" class="form-input" placeholder="0.0" step="0.1" required />
+                      <span class="input-suffix">°C</span>
+                    </div>
+                    <span class="field-error" id="err-ipal-eq2-suhu"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="param-section">
+                <div class="param-label">Aerasi 1</div>
+                <div class="form-grid form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label required">Nilai pH Aerasi 1</label>
+                    <input type="number" id="ipal-aer1-ph" class="form-input" placeholder="7.0" step="0.1" min="0" max="14" required />
+                    <span class="field-error" id="err-ipal-aer1-ph"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label required">Suhu Aerasi 1 (°C)</label>
+                    <div class="input-wrapper">
+                      <input type="number" id="ipal-aer1-suhu" class="form-input" placeholder="0.0" step="0.1" required />
+                      <span class="input-suffix">°C</span>
+                    </div>
+                    <span class="field-error" id="err-ipal-aer1-suhu"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="param-section">
+                <div class="param-label">Aerasi 2</div>
+                <div class="form-grid form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label required">Nilai pH Aerasi 2</label>
+                    <input type="number" id="ipal-aer2-ph" class="form-input" placeholder="7.0" step="0.1" min="0" max="14" required />
+                    <span class="field-error" id="err-ipal-aer2-ph"></span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label required">Suhu Aerasi 2 (°C)</label>
+                    <div class="input-wrapper">
+                      <input type="number" id="ipal-aer2-suhu" class="form-input" placeholder="0.0" step="0.1" required />
+                      <span class="input-suffix">°C</span>
+                    </div>
+                    <span class="field-error" id="err-ipal-aer2-suhu"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="param-section">
+                <div class="param-label">SVI 30 — Upload</div>
+                <div class="form-group">
+                  <label class="form-label required">Upload Foto SVI 30</label>
+                  <div class="upload-area" id="ipal-svi-upload-area">
+                    <input type="file" id="ipal-foto-svi" accept="image/*" class="upload-input" required />
+                    <div class="upload-placeholder">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                      <p>Klik atau seret foto SVI 30</p>
+                      <span>PNG, JPG — Maks. 5MB</span>
+                    </div>
+                    <div class="upload-preview" id="ipal-svi-preview" style="display:none">
+                      <img id="ipal-svi-img" src="" alt="Preview SVI" />
+                      <button type="button" class="upload-remove" id="ipal-svi-remove">✕ Hapus</button>
+                    </div>
+                  </div>
+                  <span class="field-error" id="err-ipal-foto-svi"></span>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Submit -->
+            <div class="form-actions">
+              <button type="button" class="btn-secondary" id="ipal-reset-btn">Reset Form</button>
+              <button type="submit" class="btn-primary" id="ipal-submit-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+                <span class="btn-text">Kirim Data Monitoring</span>
+                <span class="btn-loader" style="display:none"><span class="spinner"></span></span>
+              </button>
+            </div>
+
+          </form>
+        </section>
+
+        <!-- ══════════════ AC FORM ══════════════ -->
+        <section id="section-ac" class="form-section">
+          <div class="section-header">
+            <div>
+              <h2 class="section-title">Maintenance AC</h2>
+              <p class="section-sub">Laporan Perbaikan Unit AC</p>
+            </div>
+          </div>
+
+          <form id="form-ac" novalidate>
+
+            <!-- Info -->
+            <div class="form-card glass-card">
+              <div class="card-header">
+                <div class="card-icon card-icon-blue">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <div>
+                  <h3 class="card-title">Informasi Maintenance</h3>
+                  <p class="card-subtitle">Tanggal dan waktu laporan</p>
+                </div>
+              </div>
+              <div class="form-grid form-grid-3">
+                <div class="form-group">
+                  <label class="form-label required">Tanggal</label>
+                  <input type="date" id="ac-tanggal" class="form-input" required />
+                  <span class="field-error" id="err-ac-tanggal"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label required">Waktu</label>
+                  <input type="time" id="ac-waktu" class="form-input" step="1" required />
+                  <span class="field-error" id="err-ac-waktu"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Timestamp</label>
+                  <input type="text" id="ac-timestamp" class="form-input input-readonly" readonly />
+                </div>
+              </div>
+            </div>
+
+            <!-- Unit AC -->
+            <div class="form-card glass-card">
+              <div class="card-header">
+                <div class="card-icon card-icon-sky">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="10" rx="3"/><path d="M6 21V7M18 21V7M12 21V7"/></svg>
+                </div>
+                <div>
+                  <h3 class="card-title">Data Unit AC</h3>
+                  <p class="card-subtitle">Unit dan jenis gangguan</p>
+                </div>
+              </div>
+              <div class="form-grid form-grid-2">
+                <div class="form-group">
+                  <label class="form-label required">Unit AC</label>
+                  <div class="select-wrapper">
+                    <select id="ac-unit" class="form-select" required>
+                      <option value="">— Pilih Unit AC —</option>
+                    </select>
+                    <svg class="select-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                  </div>
+                  <span class="field-error" id="err-ac-unit"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label required">Jenis Gangguan</label>
+                  <div class="select-wrapper">
+                    <select id="ac-gangguan" class="form-select" required>
+                      <option value="">— Pilih Gangguan —</option>
+                      <option>AC tidak dingin / kurang dingin</option>
+                      <option>AC mengeluarkan air / bocor</option>
+                      <option>AC tidak mau hidup / mati total</option>
+                      <option>AC berisik / mengeluarkan suara aneh</option>
+                      <option>Remote AC tidak berfungsi</option>
+                      <option>AC mengeluarkan bau tidak sedap</option>
+                      <option>AC sering trip / mati sendiri</option>
+                      <option>Lampu indikator berkedip atau error code</option>
+                      <option>Lainnya</option>
+                    </select>
+                    <svg class="select-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                  </div>
+                  <span class="field-error" id="err-ac-gangguan"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label required">Waktu Mulai Kerusakan</label>
+                  <input type="time" id="ac-waktu-rusak" class="form-input" step="1" required />
+                  <span class="field-error" id="err-ac-waktu-rusak"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dokumentasi Kerusakan -->
+            <div class="form-card glass-card">
+              <div class="card-header">
+                <div class="card-icon card-icon-indigo">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                </div>
+                <div>
+                  <h3 class="card-title">Dokumentasi Kerusakan</h3>
+                  <p class="card-subtitle">Foto dan deskripsi kondisi kerusakan</p>
+                </div>
+              </div>
+              <div class="form-grid form-grid-1">
+                <div class="form-group">
+                  <label class="form-label required">Upload Dokumentasi Kerusakan</label>
+                  <div class="upload-area" id="ac-rusak-upload-area">
+                    <input type="file" id="ac-foto-rusak" accept="image/*" class="upload-input" required />
+                    <div class="upload-placeholder">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                      <p>Klik atau seret foto kondisi kerusakan</p>
+                      <span>PNG, JPG, JPEG — Maks. 5MB</span>
+                    </div>
+                    <div class="upload-preview" id="ac-rusak-preview" style="display:none">
+                      <img id="ac-rusak-img" src="" alt="Preview Kerusakan" />
+                      <button type="button" class="upload-remove" id="ac-rusak-remove">✕ Hapus</button>
+                    </div>
+                  </div>
+                  <span class="field-error" id="err-ac-foto-rusak"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label required">Deskripsi Penyebab / Gejala Kerusakan</label>
+                  <textarea id="ac-deskripsi-rusak" class="form-textarea" rows="3" placeholder="Jelaskan gejala dan penyebab kerusakan secara detail..." required></textarea>
+                  <span class="field-error" id="err-ac-deskripsi-rusak"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tindakan Perbaikan -->
+            <div class="form-card glass-card">
+              <div class="card-header">
+                <div class="card-icon card-icon-sky">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg>
+                </div>
+                <div>
+                  <h3 class="card-title">Tindakan Perbaikan</h3>
+                  <p class="card-subtitle">Langkah dan hasil perbaikan</p>
+                </div>
+              </div>
+              <div class="form-grid form-grid-1">
+                <div class="form-group">
+                  <label class="form-label required">Tindakan Perbaikan</label>
+                  <div class="select-wrapper">
+                    <select id="ac-tindakan" class="form-select" required>
+                      <option value="">— Pilih Tindakan Perbaikan —</option>
+                      <option>Pengisian Freon dan Pembersihan Evaporator</option>
+                      <option>Pembersihan Saluran Drainase AC</option>
+                      <option>Perbaikan Sistem Kelistrikan atau Penggantian Fuse</option>
+                      <option>Pengencangan Baut dan Pemeriksaan Kipas Blower</option>
+                      <option>Penggantian Baterai atau Remote AC</option>
+                      <option>Pencucian AC dan Pembersihan Filter Udara</option>
+                      <option>Reset Sistem dan Pemeriksaan Kode Error</option>
+                      <option>Perbaikan Korsleting atau Pemeriksaan Kompresor</option>
+                      <option>Lainnya</option>
+                    </select>
+                    <svg class="select-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+                  </div>
+                  <span class="field-error" id="err-ac-tindakan"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label required">Deskripsi Perbaikan</label>
+                  <textarea id="ac-deskripsi-perbaikan" class="form-textarea" rows="3" placeholder="Jelaskan langkah-langkah perbaikan yang dilakukan..." required></textarea>
+                  <span class="field-error" id="err-ac-deskripsi-perbaikan"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label required">Upload Dokumentasi Setelah Perbaikan</label>
+                  <div class="upload-area" id="ac-fix-upload-area">
+                    <input type="file" id="ac-foto-fix" accept="image/*" class="upload-input" required />
+                    <div class="upload-placeholder">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                      <p>Klik atau seret foto kondisi setelah perbaikan</p>
+                      <span>PNG, JPG, JPEG — Maks. 5MB</span>
+                    </div>
+                    <div class="upload-preview" id="ac-fix-preview" style="display:none">
+                      <img id="ac-fix-img" src="" alt="Preview Setelah Perbaikan" />
+                      <button type="button" class="upload-remove" id="ac-fix-remove">✕ Hapus</button>
+                    </div>
+                  </div>
+                  <span class="field-error" id="err-ac-foto-fix"></span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label required">Apakah gangguan kembali terjadi setelah 15 menit pengamatan?</label>
+                  <div class="radio-group">
+                    <label class="radio-card">
+                      <input type="radio" name="ac-kambuh" value="Ya" id="ac-kambuh-ya" />
+                      <span class="radio-box">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                      </span>
+                      <span class="radio-label">Ya, gangguan kembali</span>
+                    </label>
+                    <label class="radio-card">
+                      <input type="radio" name="ac-kambuh" value="Tidak" id="ac-kambuh-tidak" />
+                      <span class="radio-box">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                      </span>
+                      <span class="radio-label">Tidak, perbaikan berhasil</span>
+                    </label>
+                  </div>
+                  <span class="field-error" id="err-ac-kambuh"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <div class="form-actions">
+              <button type="button" class="btn-secondary" id="ac-reset-btn">Reset Form</button>
+              <button type="submit" class="btn-primary" id="ac-submit-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13"/><path d="M22 2L15 22l-4-9-9-4 20-7z"/></svg>
+                <span class="btn-text">Kirim Laporan Maintenance</span>
+                <span class="btn-loader" style="display:none"><span class="spinner"></span></span>
+              </button>
+            </div>
+
+          </form>
+        </section>
+
+      </div><!-- end content-body -->
+    </main>
+  </div><!-- end page-app -->
+
+  <!-- ═══════════════════════════════════════════════ -->
+  <!--  NOTIFICATION                                   -->
+  <!-- ═══════════════════════════════════════════════ -->
+  <div class="notification" id="notification">
+    <div class="notif-icon">
+      <svg id="notif-icon-success" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+      <svg id="notif-icon-error" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </div>
+    <div class="notif-body">
+      <p class="notif-title" id="notif-title">Data Berhasil Dikirim!</p>
+      <p class="notif-desc" id="notif-desc">Data monitoring telah masuk ke Google Spreadsheet.</p>
+    </div>
+    <button class="notif-close" id="notif-close">✕</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
